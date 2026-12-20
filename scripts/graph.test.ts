@@ -25,6 +25,12 @@ const rel = new Set([
   "USURPED",
   "DEFEATED",
   "CITED_IN",
+  "PATRONIZED",
+  "OCCURRED_DURING",
+  "FOUGHT_IN",
+  "PLANTED_DURING",
+  "PARTICIPATED_IN",
+  "ESTABLISHED_AT",
 ]);
 function citations(c: Citation[]) {
   assert.ok(c.length);
@@ -130,4 +136,26 @@ test("Vijaya to Dutugemunu path uses cited succession and family claims, not cha
     ),
   );
   assert.equal(path(g.edges, "vijaya", "dutugemunu", true), null);
+});
+
+test("Weighted paths prefer two explicit steps to a single inferred shortcut at equal or lower evidence cost", () => {
+  const mk = (
+    id: string,
+    source: string,
+    target: string,
+    evidence_type: "explicit" | "inferred",
+  ) => ({ id, source, target, evidence_type, type: "SUCCEEDED_BY" }) as Edge;
+  const p = path(
+    [
+      mk("i", "a", "c", "inferred"),
+      mk("1", "a", "b", "explicit"),
+      mk("2", "b", "c", "explicit"),
+    ],
+    "a",
+    "c",
+    true,
+  );
+  assert.ok(p);
+  assert.equal(p.length, 2);
+  assert.ok(p.every((h) => h.edge.evidence_type === "explicit"));
 });

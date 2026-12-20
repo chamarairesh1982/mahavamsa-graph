@@ -16,6 +16,7 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - run: npm run verify-kg
       - run: npm test
       - run: npm run build
       - run: npx playwright-core install --with-deps chromium --only-shell

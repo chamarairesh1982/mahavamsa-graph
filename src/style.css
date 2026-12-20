@@ -170,7 +170,7 @@ a {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 28px;
-  padding: 54px 0 49px;
+  padding: 34px 0 33px;
   border-bottom: 2px solid var(--ink);
 }
 .overline {
@@ -197,10 +197,10 @@ html[lang="si"] h3 {
   letter-spacing: 0;
 }
 h1 {
-  font-size: clamp(2rem, 4.1vw, 4.8rem);
+  font-size: clamp(2rem, 3.65vw, 4rem);
   line-height: 1.05;
   margin: 14px 0 15px;
-  max-width: 20ch;
+  max-width: 25ch;
 }
 html[lang="si"] h1 {
   line-height: 1.36;
@@ -739,4 +739,204 @@ select,
   color: var(--muted);
   font-size: 12px;
   margin: -4px 0 6px;
+}
+
+.about {
+  padding-bottom: 70px;
+}
+.about-hero {
+  padding: clamp(35px, 7vw, 100px) 0 36px;
+  border-bottom: 2px solid var(--ink);
+}
+.about-hero p:not(.overline) {
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 1.06rem;
+}
+.return-graph {
+  color: var(--blue);
+  border-bottom: 1px solid var(--line);
+  display: inline-block;
+  min-height: 42px;
+  padding: 11px 0 4px;
+  margin-top: 8px;
+}
+.about-section {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 2.8fr);
+  gap: 30px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.about-section h2 {
+  font-size: clamp(1.35rem, 2.1vw, 2.4rem);
+}
+.about-section h3 {
+  font-size: 1.35rem;
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+.about-section p + p {
+  margin-top: 8px;
+}
+.verification-badge {
+  color: var(--blue);
+  font-weight: 650;
+}
+.evidence-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(103px, 1fr));
+  gap: 1px;
+  margin: 12px 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.evidence-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 8px 11px;
+  background: var(--surface);
+}
+.evidence-stats dd {
+  font:
+    550 28px/1.2 Newsreader,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+.evidence-stats dt {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.about-types {
+  display: flex;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+.about-types i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+.relation-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.relation-examples li {
+  border-left: 2px solid var(--line);
+  padding: 4px 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.relation-examples small {
+  display: block;
+  color: var(--muted);
+}
+.journeys {
+  margin: 11px 0;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  text-wrap: pretty;
+  align-items: center;
+}
+.journeys p {
+  font-size: 0.73rem;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 7px;
+  font-weight: 700;
+}
+.journeys button {
+  min-height: 41px;
+  border: 1px solid var(--line);
+  color: var(--blue);
+  padding: 5px 9px;
+  background: var(--surface);
+  border-radius: 3px;
+}
+.path-flight {
+  padding: 8px 0;
+  display: grid;
+  gap: 6px;
+}
+.steps .active-receipt {
+  border-left: 3px solid var(--gold);
+  padding-left: 9px;
+  background: var(--canvas);
+}
+.receipt-meta {
+  color: var(--muted);
+  font-size: 0.76rem;
+  padding: 4px 0 5px;
+}
+.receipt-meta p {
+  margin: 2px 0;
+}
+.receipt-meta a {
+  text-decoration: underline;
+}
+@media (max-width: 660px) {
+  .about-section {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .about-hero {
+    padding-bottom: 22px;
+  }
+  .journeys {
+    gap: 4px;
+  }
+  .journeys button {
+    font-size: 12px;
+  }
+  .journeys p {
+    width: 100%;
+    margin: 0;
+  }
+}
+.about-link {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  padding: 4px 7px;
+  color: var(--blue);
+  text-underline-offset: 4px;
+}
+.about-link[aria-current="page"] {
+  font-weight: 650;
+  text-decoration: underline;
+}
+@media (max-width: 480px) {
+  .mast-inner {
+    flex-wrap: wrap;
+    padding-block: 8px;
+    gap: 5px;
+  }
+  .top-actions {
+    max-width: 100%;
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .about-link {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+}
+.flight-status {
+  background: var(--canvas);
+  border-left: 3px solid var(--gold);
+  padding: 7px 10px;
+  margin: 0 0 8px;
+}
+.flight-status button {
+  color: var(--blue);
+  text-decoration: underline;
+  min-height: 34px;
 }

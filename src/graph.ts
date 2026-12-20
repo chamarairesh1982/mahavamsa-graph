@@ -6,7 +6,8 @@ export type NodeType =
   | "Monument"
   | "HistoricalEvent"
   | "SourceChapter"
-  | "RoyalFigure";
+  | "RoyalFigure"
+  | "HistoricalPerson";
 export type Relation =
   | "SUCCEEDED_BY"
   | "SON_OF"
@@ -18,7 +19,13 @@ export type Relation =
   | "BUILT"
   | "USURPED"
   | "DEFEATED"
-  | "CITED_IN";
+  | "CITED_IN"
+  | "PATRONIZED"
+  | "OCCURRED_DURING"
+  | "FOUGHT_IN"
+  | "PLANTED_DURING"
+  | "PARTICIPATED_IN"
+  | "ESTABLISHED_AT";
 export type Citation = {
   work: string;
   chapter: number;
@@ -50,6 +57,10 @@ export type Edge = {
   label_en: string;
   citations: Citation[];
   confidence_level: string;
+  citation: Citation & { si: string; en: string };
+  evidence_type: "explicit" | "inferred";
+  quote_summary_si: string;
+  quote_summary_en: string;
 };
 export type Graph = { "@context": object; nodes: Entity[]; edges: Edge[] };
 export const name = (n: Entity, lang: Lang) =>
@@ -58,9 +69,10 @@ export const family = ["SON_OF", "DAUGHTER_OF", "SIBLING_OF", "MARRIED_TO"];
 export const groups: Record<string, string[]> = {
   family,
   succession: ["SUCCEEDED_BY", "USURPED"],
-  building: ["BUILT"],
-  conflict: ["DEFEATED"],
-  places: ["RULED_FROM"],
+  building: ["BUILT", "PATRONIZED", "PLANTED_DURING"],
+  conflict: ["DEFEATED", "FOUGHT_IN"],
+  events: ["OCCURRED_DURING", "PARTICIPATED_IN"],
+  places: ["RULED_FROM", "ESTABLISHED_AT"],
   dynasty: ["BELONGS_TO_DYNASTY"],
   sources: ["CITED_IN"],
 };
@@ -72,6 +84,7 @@ export const colours: Record<NodeType, string> = {
   HistoricalEvent: "#654767",
   SourceChapter: "#54504a",
   RoyalFigure: "#9a614b",
+  HistoricalPerson: "#366663",
 };
 export const normal = (x: string) =>
   x
@@ -154,22 +167,47 @@ export function path(
       adj.get(h.from)!.push(h);
     }
   }
-  const prev = new Map<string, Hop | null>([[start, null]]),
-    queue = [start];
-  for (let i = 0; i < queue.length; i++) {
-    for (const h of adj.get(queue[i]) ?? []) {
-      if (prev.has(h.to)) continue;
-      prev.set(h.to, h);
-      if (h.to === end) {
-        const ret: Hop[] = [];
-        let p: Hop | null = h;
-        while (p) {
-          ret.unshift(p);
-          p = prev.get(p.from) ?? null;
-        }
-        return ret;
-      }
-      queue.push(h.to);
+  const prev = new Map<string, Hop | null>([[start, null]]);
+  const costs = new Map([[start, 0]]),
+    inferences = new Map([[start, 0]]),
+    frontier = new Set([start]);
+  while (frontier.size) {
+    const at = [...frontier].sort(
+      (a, b) =>
+        costs.get(a)! - costs.get(b)! ||
+        inferences.get(a)! - inferences.get(b)! ||
+        a.localeCompare(b),
+    )[0];
+    frontier.delete(at);
+    if (at === end) {
+      const result: Hop[] = [];
+      for (let hop = prev.get(end); hop; hop = prev.get(hop.from))
+        result.unshift(hop);
+      return result;
+    }
+    for (const hop of adj.get(at) ?? []) {
+      const weight =
+        1 +
+        (hop.edge.evidence_type === "inferred" ? 1 : 0) +
+        (hop.reverse ? 0.15 : 0) +
+        (["OCCURRED_DURING", "FOUGHT_IN", "PARTICIPATED_IN"].includes(
+          hop.edge.type,
+        )
+          ? 0.15
+          : 0);
+      const next = costs.get(at)! + weight;
+      const count =
+        inferences.get(at)! + Number(hop.edge.evidence_type === "inferred");
+      const previous = costs.get(hop.to) ?? Infinity;
+      if (
+        next > previous ||
+        (next === previous && (inferences.get(hop.to) ?? Infinity) <= count)
+      )
+        continue;
+      costs.set(hop.to, next);
+      inferences.set(hop.to, count);
+      prev.set(hop.to, hop);
+      frontier.add(hop.to);
     }
   }
   return null;

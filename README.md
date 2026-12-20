@@ -1,33 +1,44 @@
-# mahavamsa-graph
+# මහාවංසය · Mahāvaṃsa Knowledge Graph
 
-A Sinhala-first, source-linked atlas of Sri Lanka’s chronicles. Explore rulers, dynasties, capitals, monuments and events in a network, dynasty hierarchy, or chronological timeline. The bilingual inspector links each claim to its chapter.
+ශ්‍රී ලංකාවේ වංසකථාවල රජවරුන්, රාජ වංශ, ස්ථාන සහ සිදුවීම් අතර සබඳතා මූලාශ්‍ර සමඟ ගවේෂණය කළ හැකි සිංහල-ප්‍රමුඛ ත්‍රිමාන ජාලයකි. සෑම සබඳතාවකටම මූලාශ්‍ර යොමුවක් ඇත. වංසකථා ප්‍රකාශ, සංස්කාරක නිගමන සහ ස්වාධීන සාක්ෂි වෙන්කර දක්වයි.
 
-**GitHub Pages:** [Mahāvaṃsa Knowledge Graph](https://chamarairesh1982.github.io/mahavamsa-graph/). An owner must select **GitHub Actions** once in [Settings → Pages](https://github.com/chamarairesh1982/mahavamsa-graph/settings/pages) if Pages is not yet configured.
+A Sinhala-first digital heritage atlas built around a simple rule: **every relationship needs a receipt**. Explore the royal lines, events, monuments and locations described by the chronicles through late Anuradhapura. This is curated coverage, not a census of every reign.
 
-## Run locally
+**[GitHub Pages](https://chamarairesh1982.github.io/mahavamsa-graph/)** · **[ChatGPT Site](https://mahavamsa-graph.laceypigeon64.chatgpt.site/)** · **[About & Sources](https://chamarairesh1982.github.io/mahavamsa-graph/#about)**
+
+## Explore
+
+- **3D Cosmos:** orbit, zoom and focus on a dynastic cluster, with label prioritisation and collision avoidance. The site also has a 2D dynasty tree, chronological timeline and keyboard-accessible entity list. It falls back to a 2D network when WebGL is unavailable.
+- **Lineage Flight:** choose two entities or a curated journey. The weighted route favours explicit links. Gold marks the chain; each step has a bilingual receipt and indicates when a link is traversed backwards. Play the route or step by hand. Reduced-motion users get manual stepping.
+- **Bilingual UI:** Sinhala is the default. The Sinhala / English switch changes labels, search, receipts, and methodology. `/` or `Ctrl/⌘+K` focuses search.
+- **Ask the graph:** local answers for builders, dynasties, recorded family links and successors. Unsupported questions return no answer. No API key, hosted LLM or telemetry is required.
+
+## Provenance and graph schema
+
+`data/mahavamsa-kg.json` is a typed property graph with a JSON-LD context. Types include royal and historical persons, dynasties, capitals, monuments, events, and source chapters. Directed links represent succession, kinship, patronage, construction, historical events, and source navigation. Their direction is not reversed simply because the interface can traverse them backwards.
+
+Every edge stores a bilingual chapter-and-section `citation`, its primary URL, `evidence_type` (`explicit` or `inferred`), and Sinhala/English `quote_summary` fields. Summaries are editorial paraphrases, not diplomatic transcriptions. **Explicit** means directly stated in the passage, not independently proven. **Inferred** flags editorial grouping or contextual links. Source-navigation edges do not count as historical claims or shortcuts through the lineage graph. [Data notes](data/README.md) document uncertainty, sources, and curated limits.
+
+Primary editions: [Geiger and Bode, Mahāvaṃsa (1912)](https://archive.org/details/mahavamsagreatch00geigrich) and [Geiger and Rickmers, Cūḷavaṃsa](https://books.lakdiva.org.lk/culavamsa/vol_2.html). The application includes links to chapter/section receipts and identifies later continuations separately.
+
+## Develop and deploy
 
 ```sh
 npm ci
+npm run verify-kg
 npm test
 npm run dev
 npm run build
 ```
 
-The deploy workflow tests and builds commits to `main` and publishes the resulting static site to Pages. Pull requests are tested without deploying. Node.js 22 is used by CI. The output also works under a project subpath.
+Node.js 22 is used by GitHub Actions. The verifier fails for duplicate IDs, broken endpoints, self-loops, missing bilingual labels, missing evidence metadata or receipts, zero-degree nodes, and historical entries linked only to a source chapter. It generates the About page audit counts; it does not independently authenticate historical claims.
 
-Browser smoke and automated accessibility checks: run `npm exec -- playwright-core install chromium --only-shell`, start `npm run preview -- --port 4174`, then run `npm run test:browser`. An existing Chromium can be used by setting `CHROMIUM_BIN`.
+GitHub Actions builds and deploys verified `main` releases to GitHub Pages. The Vite base is relative so the same build works on GitHub’s project subpath and the ChatGPT Site’s root. The methodology view uses `#about`, which is safe on static hosts and preserves the graph state.
 
-## Explore
+Browser smoke tests: `npm exec -- playwright-core install chromium --only-shell`; start `npm run preview -- --port 4174`, then `npm run test:browser`. To use an existing Chromium, set `CHROMIUM_BIN`.
 
-- Choose **සිංහල / English**. Sinhala is the first-visit default; preferences are stored only in the browser.
-- Use the timeline and relationship filters, or the keyboard-friendly entity list. `/` or `Ctrl/⌘+K` focuses bilingual search.
-- A path uses recorded connections, not inferred kinship. You can restrict traversal to the recorded direction; reverse traversal is clearly marked. Chapter and broad place/dynasty membership edges cannot create misleading lineage shortcuts.
-- **Ask the graph** supports author/builder, dynasty, immediate recorded family, and succession questions. Replies are computed locally, and unsupported questions return no answer. There is no hosted LLM, telemetry, or API key. The pure TypeScript query layer can be extended without transmitting user questions.
-- Select a chapter link to compare the claim against the source. Node and edge biographies are editorial paraphrases, not quotations.
+## Contribute or extend
 
-## Data and sources
+Submit a pull request with bilingual labels, exact primary-source chapter and verse or passage section, confidence and evidence type for every new assertion. Do not turn an unknown year, disputed dynasty or traditional episode into certainty.
 
-- `data/mahavamsa-kg.json`: JSON-LD-compatible property graph with bilingual typed nodes, directed typed edges and per-claim citations. See `src/graph.ts` for the TypeScript contracts and `docs/ARCHITECTURE.md` for design decisions.
-- Primary foundation: [Mahāvaṃsa, Wilhelm Geiger and Mabel Haynes Bode, 1912 Pali Text Society edition](https://archive.org/details/mahavamsagreatch00geigrich), with chapter-linked page scans and selected transcriptions. Later coverage, where included, is identified separately as **Cūḷavaṃsa**.
-- Chronicle assertions, traditional dates, corroborated facts, and editorial dynastic groupings are not the same kind of evidence. Unknown reign years remain null; many dates are approximate or contested. Coverage is curated rather than exhaustive.
-- React, TypeScript, Vite, Tailwind CSS, and Cytoscape.js (Dagre and force layouts). Nodes and edges are validated in CI; the UI also offers a text-based route for keyboard and assistive-technology users. This is not a claim of formal WCAG conformance certification.
+Potential next packs: Polonnaruwa, Dambadeniya, Kotte and Kandy. A read-only MCP or GraphRAG interface could reuse the same receipts and edge directions. [Architecture](docs/ARCHITECTURE.md).
