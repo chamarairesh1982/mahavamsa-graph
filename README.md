@@ -42,3 +42,9 @@ Browser smoke tests: `npm exec -- playwright-core install chromium --only-shell`
 Submit a pull request with bilingual labels, exact primary-source chapter and verse or passage section, confidence and evidence type for every new assertion. Do not turn an unknown year, disputed dynasty or traditional episode into certainty.
 
 Potential next packs: Polonnaruwa, Dambadeniya, Kotte and Kandy. A read-only MCP or GraphRAG interface could reuse the same receipts and edge directions. [Architecture](docs/ARCHITECTURE.md).
+
+## Companion Spatial Atlas & Live MCP
+
+- **Lanka Atlas (ලංකා සිතියම · இலங்கை வரைபடம்):** [https://lanka-atlas.web.app/](https://lanka-atlas.web.app/) — Standalone trilingual (Sinhala / Tamil / English) citation-first historical geography, epigraphy (18 inscriptions), hydraulic cascades, and 100-site heritage atlas of Sri Lanka with deep links back into this Mahāvaṃsa Knowledge Graph.
+- **Live Public Read-Only MCP Endpoint (Cloudflare Workers):** `https://lanka-atlas-mcp.chamara-iresh.workers.dev/api/mcp` ([health](https://lanka-atlas-mcp.chamara-iresh.workers.dev/health))
+- **Repository:** [chamarairesh1982/lanka-atlas](https://github.com/chamarairesh1982/lanka-atlas)
