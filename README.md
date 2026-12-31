@@ -45,6 +45,6 @@ Potential next packs: Polonnaruwa, Dambadeniya, Kotte and Kandy. A read-only MCP
 
 ## Companion Spatial Atlas & Live MCP
 
-- **Lanka Atlas (ලංකා සිතියම · இலங்கை வரைபடம்):** [https://lanka-atlas.web.app/](https://lanka-atlas.web.app/) — Standalone trilingual (Sinhala / Tamil / English) citation-first historical geography, epigraphy (18 inscriptions), hydraulic cascades, and 100-site heritage atlas of Sri Lanka with deep links back into this Mahāvaṃsa Knowledge Graph.
-- **Live Public Read-Only MCP Endpoint (Cloudflare Workers):** `https://lanka-atlas-mcp.chamara-iresh.workers.dev/api/mcp` ([health](https://lanka-atlas-mcp.chamara-iresh.workers.dev/health))
+- **Lanka Atlas (ලංකා සිතියම · இலங்கை வரைபடம்):** [https://lankaatlas.org/](https://lankaatlas.org/) — Standalone trilingual (Sinhala / Tamil / English) citation-first historical geography, epigraphy (18 inscriptions), hydraulic cascades, and 100-site heritage atlas of Sri Lanka with deep links back into this Mahāvaṃsa Knowledge Graph.
+- **Live Public Read-Only MCP Endpoint (Cloudflare Workers):** `https://mcp.lankaatlas.org/api/mcp` ([health](https://mcp.lankaatlas.org/health))
 - **Repository:** [chamarairesh1982/lanka-atlas](https://github.com/chamarairesh1982/lanka-atlas)
