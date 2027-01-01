@@ -1,13 +1,19 @@
 {
-  "name": "lankaatlas-history",
-  "compatibility_date": "2026-01-01",
+  "name": "lankaatlas-chronicles",
+  "compatibility_date": "2026-12-31",
   "workers_dev": false,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
   "assets": {
     "directory": "./dist"
   },
   "routes": [
     {
-      "pattern": "history.lankaatlas.org",
+      "pattern": "chronicles.lankaatlas.org",
       "custom_domain": true
     }
   ]
