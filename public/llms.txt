@@ -1,0 +1,14 @@
+# Mahāvaṃsa & Sri Lankan Chronicles (chronicles.lankaatlas.org)
+
+Part of the LankaAtlas open digital humanities infrastructure (https://lankaatlas.org/).
+
+## Purpose
+Evidence-grounded interactive knowledge graph of Sri Lanka's Mahāvaṃsa and royal chronicles: monarchs, dynasties, nullable dates, places, and textual provenance receipts.
+
+## Evidence Integrity
+Chronicle claims are classified as Historical Chronicle evidence and distinguished from archaeological, epigraphic, and canonical Buddhist textual sources.
+
+## Machine-Readable Access
+- Read-only MCP endpoint: https://mcp.lankaatlas.org/chronicles/mcp
+- Federated MCP gateway: https://mcp.lankaatlas.org/mcp
+- Main portal: https://lankaatlas.org/

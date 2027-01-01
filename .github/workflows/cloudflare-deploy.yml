@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Workers (history.lankaatlas.org)
+name: Deploy to Cloudflare Workers (chronicles.lankaatlas.org)
 
 on:
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cloudflare-history-main
+  group: cloudflare-chronicles-main
   cancel-in-progress: false
 
 jobs:
